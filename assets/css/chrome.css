@@ -19,3 +19,17 @@
 .footer-contact p { margin: 0 0 8px; color: #c9c3b8; }
 .footer-contact a { color: var(--paper); }
 .site-footer--ink :focus-visible { outline-color: var(--paper); }
+
+/* Phones (Dec 2026 tidy) */
+@media (max-width: 47.99rem) {
+  /* Menu: a neat 3 × 2 grid instead of two ragged lines */
+  .site-nav { width: 100%; }
+  .site-nav ul { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 10px 12px; }
+  /* A link beside a button lines up with it when it wraps underneath */
+  .follow .quiet-link { margin-left: 0; }
+  /* Facts tables: the label above its answer, so long answers get the full width */
+  .facts div { grid-template-columns: 1fr; gap: 2px; padding: 10px 0; }
+  .facts dt { padding-top: 0; }
+}
+/* Small print no smaller than 13px */
+.row-meta, .series-related span { font-size: 0.8125rem; }
