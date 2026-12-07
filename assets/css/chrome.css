@@ -1,0 +1,21 @@
+/* Site chrome shared by every page of the assembled site (build.py): the logo header and the ink footer.
+   The same rules live in site.css for the main-page prototypes; this file brings them to the
+   article, index, speaking and case-study pages too. */
+
+/* The real logo in the header: the white artwork, turned ink for the paper background */
+.wordmark--logo { display: block; line-height: 0; }
+.wordmark--logo img { height: 44px; width: auto; filter: brightness(0); }
+@media (min-width: 48rem) { .wordmark--logo img { height: 52px; } }
+.site-header:has(.wordmark--logo) { align-items: center; }
+
+/* Footer on ink */
+.site-footer--ink { display: block; background: var(--ink); color: var(--paper); border: 0; padding: 40px 0 48px; }
+.site-footer--ink .wrap { max-width: 74rem; margin: 0 auto; padding-inline: var(--gutter); }
+.footer-grid { display: grid; gap: 24px 48px; align-items: start; }
+@media (min-width: 48rem) { .footer-grid { grid-template-columns: 12rem 1fr 1fr; } }
+.footer-logo img { width: 10rem; }
+.site-footer--ink ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.site-footer--ink a { color: var(--paper); }
+.footer-contact p { margin: 0 0 8px; color: #c9c3b8; }
+.footer-contact a { color: var(--paper); }
+.site-footer--ink :focus-visible { outline-color: var(--paper); }

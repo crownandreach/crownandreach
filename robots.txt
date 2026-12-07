@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://crownandreach.com/sitemap.xml

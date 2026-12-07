@@ -1,0 +1,162 @@
+/* Shared tokens and chrome for all three article prototypes */
+
+:root {
+  --ink: #111;
+  --ink-soft: #4a4744;
+  --paper: #fbf8f2;
+  --paper-deep: #f3eee4;
+  --rule: #111;
+  /* Brand orange as used in the case-study PDFs. TODO: Tom — confirm it matches the envelopes. */
+  --brand-orange: #bb672f;
+  /* Same hue, darkened just enough to pass WCAG AA as small text on paper (4.8:1).
+     #bb672f itself is 3.9:1, so use it only for large display type. */
+  --accent: #a85a26;
+  --accent-ink: #fff;
+
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --reading: "Newsreader", Georgia, serif;
+
+  --keyline: 1.5px solid var(--rule);
+  --hairline: 1px solid var(--rule);
+  --measure: 36rem;
+  --gutter: 16px;
+}
+
+@media (min-width: 48rem) {
+  :root { --gutter: 32px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--reading);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+}
+
+@media (min-width: 48rem) {
+  body { font-size: 1.25rem; }
+}
+
+/* Keep the hidden attribute working on elements we give a display value */
+[hidden] { display: none !important; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: -999px; top: 0;
+  background: var(--ink); color: var(--paper); padding: 8px 12px;
+  font-family: var(--display);
+}
+.skip-link:focus { left: var(--gutter); }
+
+/* Prototype banner (not part of the design) */
+.proto-note {
+  font-family: var(--display); font-size: 0.8125rem; line-height: 1.4;
+  background: var(--ink); color: var(--paper);
+  padding: 8px var(--gutter); margin: 0;
+}
+.proto-note a { color: inherit; }
+
+/* Site header */
+.site-header {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 8px 24px;
+  padding: 16px var(--gutter);
+  border-bottom: var(--keyline);
+  font-family: var(--display);
+}
+.wordmark {
+  font-weight: 800; font-size: 1.25rem; letter-spacing: -0.01em;
+  color: var(--ink); text-decoration: none;
+}
+.site-nav ul {
+  display: flex; flex-wrap: wrap; gap: 4px 20px;
+  list-style: none; margin: 0; padding: 0;
+  font-size: 0.9375rem;
+}
+.site-nav a { color: var(--ink); text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current] { text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* Shared article prose */
+.prose > * { margin-top: 0; margin-bottom: 1.1em; }
+.prose h2 {
+  font-family: var(--display); font-weight: 800;
+  font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.01em;
+  margin-top: 2.2em; margin-bottom: 0.7em;
+}
+@media (min-width: 48rem) { .prose h2 { font-size: 1.75rem; } }
+.prose ul { padding-left: 1.2em; }
+.prose li { margin-bottom: 0.4em; }
+.prose li::marker { color: var(--ink-soft); }
+.prose strong { font-weight: 600; }
+.prose .signoff { font-style: italic; font-size: 1.2em; margin-top: 2em; }
+
+/* Shared buttons */
+.button {
+  display: inline-block;
+  font-family: var(--display); font-weight: 400; font-size: 1rem;
+  background: var(--accent); color: var(--accent-ink);
+  padding: 12px 20px; text-decoration: none;
+  border: var(--keyline); border-color: var(--accent);
+}
+.button:hover { background: var(--ink); border-color: var(--ink); }
+.button--quiet { background: transparent; color: var(--ink); border-color: var(--ink); }
+.button--quiet:hover { background: var(--ink); color: var(--paper); }
+
+/* Subscribe form */
+.subscribe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.subscribe label { flex-basis: 100%; font-family: var(--display); font-size: 0.875rem; }
+.subscribe input {
+  flex: 1 1 14rem; min-width: 0;
+  font: inherit; font-size: 1rem; padding: 11px 12px;
+  border: var(--keyline); background: #fff; color: var(--ink);
+  border-radius: 0;
+}
+.subscribe .button { cursor: pointer; }
+
+/* Labels and meta */
+.label {
+  font-family: var(--display); font-weight: 400; font-size: 0.8125rem;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+
+/* Placeholder box for missing illustrations */
+.placeholder {
+  display: grid; place-items: center; text-align: center;
+  border: 1.5px dashed var(--ink-soft); color: var(--ink-soft);
+  font-family: var(--display); font-size: 0.8125rem; line-height: 1.35;
+  padding: 12px;
+}
+
+/* Site footer */
+.site-footer {
+  border-top: var(--keyline);
+  padding: 24px var(--gutter) 40px;
+  font-family: var(--display); font-size: 0.875rem;
+  display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
+}
+.site-footer a { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* Marks draft copy awaiting Corissa's edit (remove before launch) */
+[data-draft] { text-decoration: underline dotted var(--ink-soft); text-underline-offset: 0.2em; }
+[data-draft]::after {
+  content: "draft"; font-family: var(--display); font-style: normal; font-size: 0.6875rem;
+  letter-spacing: 0.06em; text-transform: uppercase; vertical-align: super;
+  margin-left: 6px; padding: 1px 5px; border: 1px solid currentColor; text-decoration: none; display: inline-block;
+}

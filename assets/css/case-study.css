@@ -1,0 +1,59 @@
+/* Case study page — Option A letter, plus a facts strip, pull quotes and a fit panel. No octopus. */
+
+.case { padding-top: 40px; }
+@media (min-width: 48rem) { .case { padding-top: 64px; } }
+.case .letter-head { text-align: left; margin-bottom: 0; border-bottom: 0; padding-bottom: 24px; }
+.case .letter-head h1 { font-size: clamp(2.25rem, 7vw, 3.75rem); }
+.case .standfirst { margin: 0; max-width: none; font-style: italic; }
+.kicker { color: var(--accent); margin: 0 0 14px !important; }
+.kicker a { color: inherit; text-decoration: none; }
+.kicker a:hover { text-decoration: underline; }
+
+/* Facts strip */
+.facts {
+  display: grid; grid-template-columns: 1fr; margin: 0 0 48px;
+  border-top: var(--keyline); border-bottom: var(--keyline);
+}
+@media (min-width: 40rem) { .facts { grid-template-columns: 1fr 1fr; } }
+.facts > div { padding: 12px 0; border-bottom: var(--hairline); }
+.facts > div:last-child { border-bottom: 0; }
+@media (min-width: 40rem) {
+  .facts > div { padding: 14px 16px 14px 0; }
+  .facts > div:nth-child(even) { padding-left: 16px; border-left: var(--hairline); }
+  .facts > div:nth-last-child(-n+2) { border-bottom: 0; }
+}
+.facts dt { color: var(--ink-soft); font-size: 0.6875rem; margin-bottom: 2px; }
+.facts dd { margin: 0; font-family: var(--display); font-size: 0.9375rem; line-height: 1.35; }
+
+.case .prose { max-width: var(--measure); margin: 0 auto; }
+.lede { font-size: 1.15em; }
+.prose h3 { font-family: var(--display); font-weight: 800; font-size: 1.2rem; margin: 1.8em 0 0.6em; }
+
+/* Pull quotes */
+.quote { margin: 2em 0; padding-left: 20px; border-left: var(--keyline); }
+.quote blockquote { margin: 0; }
+.quote blockquote p { margin: 0; font-size: 1.1em; line-height: 1.5; }
+.quote figcaption { font-family: var(--display); font-size: 0.875rem; color: var(--ink-soft); margin-top: 10px; }
+.quote--feature { border-left: 0; padding: 20px 0 0; border-top: var(--keyline); position: relative; }
+.quote--feature::before {
+  content: "\201C"; position: absolute; top: -0.12em; left: 0;
+  font-family: var(--display); font-weight: 800; font-size: 4.5rem; line-height: 1;
+  color: var(--brand-orange); background: #fff; padding-right: 8px;
+  height: 0.55em; overflow: hidden; /* only the mark, so the box doesn't cover the quote */
+}
+.quote--feature blockquote p { font-size: 1.35em; line-height: 1.4; padding-top: 32px; }
+
+/* Tally list: big numbers */
+.tally { list-style: none; padding: 0 !important; border-top: var(--hairline); }
+.tally li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 12px; align-items: baseline; padding: 10px 0; margin: 0 !important; border-bottom: var(--hairline); }
+.tally strong { font-family: var(--display); font-weight: 800; font-size: 1.375rem; }
+
+/* End matter */
+.case-after { grid-template-columns: 1fr !important; }
+.fit-cols { display: grid; gap: 8px 32px; }
+@media (min-width: 48rem) { .fit-cols { grid-template-columns: 1fr 1fr; } }
+.fit h3 { font-family: var(--display); font-weight: 800; font-size: 1rem; margin: 12px 0 8px; }
+.fit ul { margin: 0; padding-left: 1.1em; font-size: 1rem; }
+.fit li { margin-bottom: 6px; }
+.talk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.talk-actions a:not(.button) { font-family: var(--display); font-size: 0.9375rem; }

@@ -1,0 +1,27 @@
+/* Tom's watercolours (img/watercolour/) placed in a hero. Used by the -organic and -painting variants.
+   Paintings are real scans, never drawn or imitated in code. Lifted to match the paper colour, so keep them on paper. */
+
+/* Hero: the painting overhangs the hero's bottom keyline and the page edge */
+.painted .page-hero { position: relative; z-index: 1; }
+.painted .page-hero .wrap { align-items: center; }
+.painted .wc { display: block; pointer-events: none; }
+.painted .wc--hero {
+  width: min(92vw, 30rem); justify-self: end;
+  margin: -8px -12px -96px 0;            /* tentacles trail over the keyline into the next band */
+}
+@media (min-width: 48rem) {
+  .painted .page-hero .wrap { grid-template-columns: 1.3fr 1fr; align-items: end; }
+  .painted .wc--hero { width: 38rem; max-width: none; margin: -40px -8rem 0 -4rem; position: relative; top: 90px; }
+}
+.painted .page-hero + .band { position: relative; z-index: 0; }
+
+/* A rougher painting sits on the paper as a print would, its painted edge as the frame */
+.painted .wc--rock {
+  width: min(100%, 28rem); justify-self: end;
+  transform: rotate(2deg); margin-bottom: -64px;
+}
+@media (min-width: 48rem) { .painted .wc--rock { width: 32rem; margin: 0 -3rem -110px 0; } }
+
+/* Room for the trailing tentacles in the section below */
+.painted .page-hero + .band > .wrap { padding-top: 110px; }
+@media (min-width: 48rem) { .painted .page-hero + .band > .wrap { padding-top: 150px; } }

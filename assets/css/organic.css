@@ -1,0 +1,83 @@
+/* Watercolour variant: Tom's paintings break the frame; everything else stays orderly.
+   Paintings are real scans (see img/watercolour/), never drawn or imitated in code. */
+
+/* Headline: grotesque, then a softer serif turn */
+.organic .page-hero h1 em {
+  font-family: var(--reading); font-style: italic; font-weight: 400; letter-spacing: -0.02em;
+  display: block;
+}
+.organic .page-hero--home h1 { max-width: 15ch; }
+
+/* Photos as prints: a white mat, slightly off square */
+.organic .person img { border: 8px solid #fff; outline: var(--hairline); outline-offset: 0; }
+.organic .people .person:nth-child(1) img { transform: rotate(-1.5deg); }
+.organic .people .person:nth-child(2) img { transform: rotate(1.2deg); }
+
+/* Fewer hard lines: sections breathe on space and tone; the keyline stays where a painting crosses it */
+.organic .band { border-bottom: 0; }
+.organic .band--deep { background: var(--paper-deep); }
+.organic .symptoms li, .organic .stats li, .organic .menu-items li { border-top-width: 1px; border-top-color: #cfc7b9; }
+/* Paintings may run off the page edge, but never cause sideways scrolling */
+.organic main { overflow-x: clip; }
+
+/* ---- Softer still (Nov 2026): fewer hard edges, warmer ink, quieter labels ---- */
+.organic {
+  --ink: #221e1a;                         /* warm near-black */
+  --hairline: 1px solid #d9d1c3;          /* rules fade back; only the hero keyline stays dark */
+  --line-soft: #d9d1c3;
+}
+.organic .site-header { border-bottom-color: var(--line-soft); }
+
+/* No black slabs: the logo band and footer sit on warm paper, logos turned ink */
+.organic .band--ink { background: var(--paper-deep); color: var(--ink); }
+.organic .band--ink .band-side h2 { color: var(--ink); }
+.organic .clients { opacity: 0.9; }
+.organic .band--ink .placeholder { color: var(--ink-soft); border-color: #b5ada1; }
+.organic .site-footer--ink { background: var(--paper-deep); color: var(--ink); border-top: var(--hairline); }
+.organic .site-footer--ink a, .organic .footer-contact a { color: var(--ink); }
+.organic .footer-contact p { color: var(--ink-soft); }
+.organic .footer-logo img { filter: brightness(0); opacity: 0.88; }
+
+/* Labels: from shouty caps to a quiet italic aside */
+.organic .label, .organic .kicker {
+  font-family: var(--reading); font-style: italic; text-transform: none; letter-spacing: 0;
+  font-size: 0.95rem;
+}
+.organic .page-hero .kicker { font-size: 1.15rem; color: var(--accent); }
+
+/* Quotes: no bar, a hanging painted-orange quote mark instead */
+.organic .quote { border-left: 0; padding-left: 0; position: relative; }
+.organic .quote--big blockquote { position: relative; }
+.organic .quote--big blockquote::before {
+  content: "“"; position: absolute; left: -0.55em; top: -0.32em;
+  font-family: var(--reading); font-size: 4.5rem; line-height: 1; color: var(--brand-orange); opacity: 0.55;
+}
+@media (max-width: 48rem) { .organic .quote--big blockquote::before { position: static; display: block; height: 0.5em; } }
+.organic .testimonial-band .wrap { padding-block: 72px 80px; }
+
+/* Softer corners on controls and frames */
+.organic .button { border-radius: 4px; }
+.organic .placeholder { border-radius: 6px; }
+.organic .deck-line { border-top: 0; }
+.organic .menu-items li, .organic .menu-items--stories li { border-top: var(--hairline); }
+
+/* More air between sections */
+@media (min-width: 64rem) { .organic .band > .wrap { padding-block: 64px 80px; } }
+/* This headline's serif turn runs inline rather than on its own line */
+.organic .page-hero--home h1 { max-width: 18ch; }
+.organic .page-hero--home h1 em { display: inline; }
+@media (min-width: 48rem) {
+  .organic .page-hero--home h1 { max-width: 17ch; font-size: clamp(2.75rem, 4.4vw, 3.75rem); line-height: 1.04; }
+}
+
+/* ---- Across the whole site (Nov 2026) ---- */
+/* The hero keyline only stays dark where a painting crosses it */
+.organic:not(.painted) .page-hero { border-bottom: var(--hairline); }
+/* Case study report: the client's voice on warm paper, not an ink slab; quiet italic labels */
+.organic .r-voice { background: var(--paper-deep); color: var(--ink); }
+.organic .r-voice figure::before { opacity: 0.55; }
+.organic .r-voice figcaption { color: var(--ink-soft); }
+.organic .r-label, .organic .r-facts dt, .organic .facts dt, .organic .menu-subhead {
+  font-family: var(--reading); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 0.95rem;
+}
+.organic .r-arc li { border-top-width: 1px; }

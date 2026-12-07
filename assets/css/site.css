@@ -1,0 +1,220 @@
+:root { --t-md: 1.125rem; --t-sm: 1rem; --lh-text: 1.55; }
+
+/* Main pages (home, work, how we work, about, talk to us, plus hidden landing pages).
+   Builds on article/_base.css and pages/pages.css (template B, "the menu"). */
+
+.page-hero .lede { font-size: 1.2em; line-height: 1.45; max-width: 36rem; }
+.page-hero--home h1 { font-size: clamp(2.25rem, 6vw, 4.25rem); line-height: 1.04; max-width: 17ch; }
+.kicker { font-size: 0.75rem; color: var(--accent); margin: 0 0 12px !important; }
+.offer-kicker { font-family: var(--display); font-weight: 400; font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.3; color: var(--accent); margin: 20px 0 16px; }
+
+/* Octopus placeholder: a box until the supplied drawing exists */
+.octo-slot { width: 100%; max-width: 20rem; aspect-ratio: 1; justify-self: center; }
+@media (min-width: 48rem) { .octo-slot { width: 18rem; } }
+
+/* Ink band: logos and other proof on black */
+.band--ink { background: var(--ink); color: var(--paper); border-bottom-color: var(--ink); }
+.band--ink .band-side p { color: #c9c3b8; }
+.band--ink .wrap { align-items: center; }
+.clients { width: 100%; max-width: 40rem; }
+.band--ink .placeholder { color: #c9c3b8; border-color: #6d6862; }
+
+/* Prose inside bands */
+.band-main > p, .band-main .prose-block p { max-width: 38rem; margin: 0 0 16px; }
+.band-main h3 { font-family: var(--display); font-weight: 800; font-size: 1.375rem; line-height: 1.15; margin: 0 0 8px; }
+
+/* Symptom cards: what being stuck looks like */
+.symptoms { list-style: none; margin: 0 0 32px; padding: 0; display: grid; gap: 0 32px; }
+@media (min-width: 48rem) { .symptoms { grid-template-columns: repeat(3, 1fr); } }
+.symptoms li { border-top: var(--keyline); padding: 14px 0 24px; }
+.symptoms h3 { font-size: 1.25rem; }
+.symptoms p { font-size: 1rem; line-height: 1.5; color: var(--ink-soft); margin: 0; }
+.situations { list-style: none; margin: 4px 0 0; padding: 0; max-width: 44rem; }
+.situations li { display: inline-block; }  /* inline-block so the no-wrap items still wrap between each other */
+.situations li + li::before { content: "·"; color: var(--brand-orange); font-weight: 600; margin: 0 0.45em; }
+
+/* Case snapshot */
+.snapshot { display: grid; gap: 24px 48px; }
+.snapshot-head .standfirst { max-width: 38rem; }
+/* Wide: the heading runs across; the facts and the client's note sit side by side beneath it */
+@media (min-width: 64rem) {
+  .snapshot { grid-template-columns: 3fr 2fr; row-gap: 4px; align-items: start; }
+  .snapshot-head { grid-column: 1 / -1; }
+  .snapshot > .quote { grid-column: 2; grid-row: 2; }
+}
+.snapshot h3 { font-size: 1.75rem; }
+.snapshot .standfirst { font-size: 1.0625rem; line-height: 1.5; color: var(--ink-soft); margin: 0 0 16px; }
+.facts { margin: 0; border-top: var(--hairline); }
+.facts div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 12px; padding: 8px 0; border-bottom: var(--hairline); }
+.facts dt { font-family: var(--display); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); padding-top: 4px; }
+.facts dd { margin: 0; font-size: 1rem; line-height: 1.45; }
+.quote { margin: 0; padding: 0 0 0 20px; border-left: 3px solid var(--brand-orange); }
+.quote blockquote { margin: 0; }
+.quote p { font-style: italic; font-size: 1.15rem; line-height: 1.5; margin: 0 0 10px; }
+.quote figcaption { font-family: var(--display); font-size: 0.8125rem; color: var(--ink-soft); }
+/* Testimonials: a margin note. Keyline, upright words, then who said it with their face */
+body .quote.testimonial { border-left: var(--keyline); padding: 2px 0 2px 20px; }
+.testimonial .said { font-family: var(--reading); font-style: italic; font-size: 0.95rem; line-height: 1.4; color: var(--accent); margin: 0 0 8px; }
+body .testimonial blockquote p { font-style: normal; font-size: 1.0625rem; line-height: var(--lh-text); margin: 0 0 12px; }
+.testimonial figcaption { display: flex; align-items: center; gap: 12px; }
+.testimonial .face { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; filter: grayscale(1); flex: none; }
+.testimonial .said-by { display: block; }
+.testimonial .who { display: block; font-family: var(--display); font-weight: 800; font-size: 0.9375rem; line-height: 1.3; color: var(--ink); }
+.testimonial .role { display: block; font-family: var(--display); font-size: 0.8125rem; line-height: 1.4; color: var(--ink-soft); }
+.more-link { font-family: var(--display); font-size: 0.9375rem; margin: 16px 0 0 !important; }
+
+/* Case cards on Work */
+.cases { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; }
+.case-card { border-top: var(--keyline); padding-top: 16px; display: grid; gap: 16px 48px; }
+@media (min-width: 64rem) { .case-card { grid-template-columns: 3fr 2fr; } }
+.case-card h3 a { color: var(--ink); text-decoration: none; }
+.case-card h3 a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+
+/* People */
+.people { display: grid; gap: 40px 48px; }
+@media (min-width: 48rem) { .people { grid-template-columns: 1fr 1fr; } }
+.person img { width: 100%; max-width: 22rem; aspect-ratio: 1; object-fit: cover; border: var(--keyline); margin-bottom: 16px; }
+.person h3 { font-size: 1.5rem; }
+.person .role { font-family: var(--display); font-size: 0.8125rem; color: var(--accent); margin: 0 0 10px; }
+.person p { font-size: 1.0625rem; line-height: 1.55; margin: 0 0 12px; max-width: 34rem; }
+.people--compact .person { display: grid; grid-template-columns: 7rem 1fr; gap: 0 20px; align-items: start; }
+.people--compact .person img { max-width: 7rem; margin: 0; }
+.people--compact .person p { font-size: 1rem; }
+
+/* Numbers */
+.stats { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 32px; }
+@media (min-width: 48rem) { .stats { grid-template-columns: repeat(3, 1fr); } }
+.stats li { border-top: var(--hairline); padding: 14px 0 22px; }
+.stats strong { display: block; font-family: var(--display); font-weight: 800; font-size: 2.75rem; line-height: 1; color: var(--brand-orange); margin-bottom: 8px; }
+.stats span { font-size: 1rem; line-height: 1.45; }
+.stats a { color: var(--ink); }
+
+/* Offers: menu lines with a description underneath */
+.offers { list-style: none; margin: 0; padding: 0; }
+.offers li { border-top: var(--hairline); padding: 16px 0 22px; }
+.offer-line { display: grid; grid-template-columns: auto 1fr auto; gap: 0 12px; align-items: baseline; }
+.offer-line h3 { grid-column: 1; grid-row: 1; margin: 0; font-size: 1.375rem; }
+.offer-line .label { grid-column: 3; grid-row: 1; font-size: 0.75rem; color: var(--ink-soft); text-align: right; }
+@media (max-width: 40rem) {
+  .offer-line { grid-template-columns: 1fr; }
+  .offer-line .label { grid-column: 1; grid-row: 2; text-align: left; margin-top: 4px; }
+}
+.offers .when { font-size: 1.0625rem; line-height: 1.5; margin: 8px 0 6px; max-width: 40rem; }
+.offers .when strong { font-weight: 600; }
+.offers .what { font-size: 1rem; line-height: 1.5; color: var(--ink-soft); margin: 0 0 8px; max-width: 40rem; }
+.offers .row-links a { color: var(--accent); }
+
+/* Principles and methods: two-up text blocks */
+.two-up { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px 40px; }
+@media (min-width: 48rem) { .two-up { grid-template-columns: 1fr 1fr; } }
+.two-up li { border-top: var(--hairline); padding: 14px 0 22px; }
+.two-up p { font-size: 1rem; line-height: 1.55; margin: 0 0 8px; }
+.two-up .row-links a { color: var(--accent); }
+
+/* Testimonials */
+.quotes { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px 40px; }
+@media (min-width: 48rem) { .quotes { grid-template-columns: 1fr 1fr; } }
+.quotes .quote p { font-size: 1.0625rem; }
+
+/* Call to action band */
+.cta-band .band-main > p { font-size: 1.125rem; }
+.cta-band .follow { margin-top: 8px; }
+
+/* Numbered steps */
+.steps { margin: 0 0 24px; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 0; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 2.5rem 1fr; padding: 12px 0; border-top: var(--hairline); font-size: 1.0625rem; line-height: 1.5; }
+.steps li::before { content: counter(step); font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1.1; color: var(--brand-orange); }
+.ticks { margin: 0 0 16px; padding-left: 1.2em; max-width: 38rem; }
+.ticks li { margin-bottom: 8px; font-size: 1.0625rem; line-height: 1.5; }
+.price { font-family: var(--display); font-size: 0.875rem; color: var(--ink-soft); }
+
+/* Media */
+.media-figure { margin: 0 0 24px; max-width: 46rem; }
+.media-figure img { width: 100%; border: var(--keyline); background: #fff; }
+.media-figure figcaption { font-family: var(--display); font-size: 0.8125rem; color: var(--ink-soft); margin-top: 8px; }
+.deck { width: 100%; max-width: 26rem; }
+
+/* Footer on ink */
+.site-footer--ink { display: block; background: var(--ink); color: var(--paper); border: 0; padding: 40px 0 48px; }
+.footer-grid { display: grid; gap: 24px 48px; align-items: start; }
+@media (min-width: 48rem) { .footer-grid { grid-template-columns: 12rem 1fr 1fr; } }
+.footer-logo img { width: 10rem; }
+.site-footer--ink ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.site-footer--ink a { color: var(--paper); }
+.footer-contact p { margin: 0 0 8px; color: #c9c3b8; }
+.footer-contact a { color: var(--paper); }
+.site-footer--ink :focus-visible { outline-color: var(--paper); }
+
+.band-main .menu-subhead { font-family: var(--display); font-weight: 400; font-size: 0.8125rem; line-height: 1.4; margin: 48px 0 0; }
+.page-hero .quote { max-width: 24rem; }
+
+/* The real logo in the header: the white artwork, turned ink for the paper background */
+.wordmark--logo { display: block; line-height: 0; }
+.wordmark--logo img { height: 44px; width: auto; filter: brightness(0); }
+@media (min-width: 48rem) { .wordmark--logo img { height: 52px; } }
+.site-header:has(.wordmark--logo) { align-items: center; }
+
+/* Testimonials on their own band: big, centred on the reading column */
+.testimonial-band .wrap { display: block; padding-block: 48px 56px; }
+.quote--big { max-width: 46rem; margin: 0 auto; }
+.quote--big p { font-size: clamp(1.125rem, 1.8vw, 1.3125rem); line-height: 1.5; margin: 0 0 12px; }
+.quote--big figcaption { font-size: 0.875rem; margin-top: 8px; }
+
+/* Success stories: text first, link as a label */
+.menu-items--stories .sh-sub { color: var(--ink); font-size: 1.0625rem; }
+.menu-items--stories div { padding: 14px 0 20px; }
+.menu-items--stories .label { color: var(--accent); }
+/* Each story ends on what happened: its own block, set off by an orange rule */
+.menu-items--stories .sh-result, .menu-items .sh-result { display: block; margin: 10px 0 2px; padding-left: 12px; border-left: 2px solid var(--brand-orange); font-size: var(--t-sm); line-height: var(--lh-text); font-weight: 600; color: var(--ink); }
+.menu-items--stories .sh-result.placeholder { font-weight: 400; border-left-color: var(--rule); }
+
+.deck-line { display: grid; gap: 16px 32px; align-items: center; margin-top: 40px; padding-top: 24px; border-top: var(--hairline); }
+@media (min-width: 48rem) { .deck-line { grid-template-columns: 16rem 1fr; } }
+.deck-line p { margin: 0; font-size: 1.125rem; max-width: 34rem; }
+
+/* Smaller testimonials on Home: two side by side under the stories */
+.quotes--home { margin-top: 40px; }
+.quotes--home .quote p { font-size: 1.0625rem; line-height: 1.5; }
+.people--compact + .stats, .quotes--home + .stats { margin-top: 40px; }
+.nowrap { white-space: nowrap; }
+@media (min-width: 48rem) { .page-hero--home h1 { max-width: 19ch; } }
+
+/* One rhythm for running text: two sizes, one leading. Headings and numbers keep their own. */
+.page-hero .lede { line-height: var(--lh-text); }
+.band-main > p, .band-main .prose-block p, .cta-band .band-main > p, .snapshot .standfirst, .quote p, .quotes .quote p, .quotes--home .quote p,
+.quote--big p, .person p, .offers .when, .steps li, .ticks li, .menu-items--stories .sh-sub, .deck-line p {
+  font-size: var(--t-md); line-height: var(--lh-text);
+}
+.symptoms p, .facts dd, .stats span, .offers .what, .two-up p, .people--compact .person p {
+  font-size: var(--t-sm); line-height: var(--lh-text);
+}
+/* Smaller text in an inline span sits on its parent's taller line box; make it a block so the leading holds */
+.stats span, .menu-items .sh-sub { display: block; }
+.situations { font-size: var(--t-md); line-height: var(--lh-text); }
+.situations li { white-space: nowrap; }
+.band-side .placeholder { margin-top: 16px; }
+.menu-items--stories .story-quote figure { margin: 24px 0 20px; }
+/* A link inside a linked card looks like a standalone link (.more-link), not like a label */
+.menu-items .link-label { display: block; margin-top: 8px; font-family: var(--display); font-style: normal; font-size: 0.9375rem; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.menu-items a:hover .link-label { text-decoration-thickness: 2px; }
+
+/* Home rewrite (Dec 2026): testimonials carry the claims */
+.page-hero .quote--hero { max-width: 34rem; margin: 24px 0 20px; }
+.quiet-link { font-family: var(--display); font-size: 0.9375rem; color: var(--ink); margin-left: 16px; white-space: nowrap; }
+.people--names .person { align-items: center; }
+.people--names .person h3 { margin: 0; }
+.quotes--single { grid-template-columns: 1fr !important; max-width: 40rem; }
+.offers--compact li { padding: 12px 0 14px; }
+.offers--compact .offer-line h3 { font-size: 1.125rem; }
+.offers--compact .offer-line h3 a { color: var(--ink); }
+.offers--compact .when { margin: 4px 0 0; }
+.offers--compact .offer-line .label { color: var(--accent); }
+.status-line { font-family: var(--display); font-size: 0.875rem; line-height: 1.5; color: var(--ink-soft); border-top: var(--hairline); padding-top: 14px; margin: 40px 0 16px; max-width: 44rem; }
+.clients--quiet { max-width: 30rem; opacity: 0.75; }
+.stats--quiet li { padding: 12px 0 14px; }
+.people--names .person { grid-template-columns: 11rem 1fr; }
+.people--names .person img { max-width: 11rem; }
+@media (max-width: 30rem) { .people--names .person { grid-template-columns: 8rem 1fr; } .people--names .person img { max-width: 8rem; } }
+.page-hero .call-when { font-weight: 600; max-width: 36rem; margin: 0 0 20px; }
+/* Home hero: the "for example" situations, a quiet paragraph rather than a bold one */
+.page-hero .examples { font-size: var(--t-md); line-height: var(--lh-text); max-width: 36rem; margin: 0 0 24px; }

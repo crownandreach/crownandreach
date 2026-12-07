@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using Multivariate Testing to get to what matters – Crown &amp; Reach</title>
+<meta name="description" content="A lot of people I talk to about A/B Testing are confused about multivariate tests (MVTs).">
+<link rel="canonical" href="https://crownandreach.com/writing/the-misuse-of-multivariate-testing/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/toc.css">
+<link rel="stylesheet" href="../../assets/css/article.css">
+<link rel="stylesheet" href="../../assets/css/figures.css">
+<link rel="stylesheet" href="../../assets/css/chrome.css">
+<link rel="stylesheet" href="../../assets/css/organic.css">
+</head>
+<body class="opt-a organic">
+<a class="skip-link" href="#main">Skip to the article</a>
+<header class="site-header">
+  <a class="wordmark wordmark--logo" href="../../"><img src="../../assets/img/logo-white.png" width="479" height="176" alt="Crown &amp; Reach – home"></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../work/">Work</a></li>
+      <li><a href="../../how-we-work/">How we work</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="../../writing/" aria-current="page">Writing</a></li>
+      <li><a href="../../listening/">Listening</a></li>
+      <li><a href="../../talk-to-us/">Talk to us</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" class="">
+  
+  <article class="letter">
+    <div class="masthead-wrap"><img class="letter-masthead" src="../../assets/img/reach-masthead.png" width="1387" height="392"
+         alt="The Reach: a hand-drawn octopus squeezing out through a ship's porthole, tentacles reaching out either side, beside the hand-lettered title."></div>
+    <header class="letter-head">
+      <p class="label"><time datetime="2017-10-24">24 October 2017</time> · 6 min read</p>
+      <h1>Using Multivariate Testing to get to what matters</h1>
+      
+    </header>
+    
+    <div class="prose">
+<p>A lot of people I talk to about A/B Testing are confused about multivariate tests (MVTs).</p>
+<p>There are two big misconceptions floating around. One is that it’s just testing lots of variations at the same time. The other is that it’s about testing lots of little changes at the same time to see which combination works best.</p>
+<p>MVTs are much more subtle and powerful than that. They aren’t about testing <em>variants</em>: they’re about testing <em>variables</em>.</p>
+<p>It’s pretty confusing because “variate” sounds more like “variant” than “variable”. Let’s illustrate the difference using an example.</p>
+<h2 id="simple-example-a-button">Simple example: a button</h2>
+<p><em>(I’m gritting my teeth all through this example. I know everyone uses buttons as examples, but please promise me you won’t focus your testing on buttons — unless of course your MVTs have shown it’s worth testing them. We’ll get to that later…)</em></p>
+<p><strong>With a multivariate test (MVT)</strong>, we’re testing <strong>variables</strong> against one another. We might test two very specific variables:</p>
+<ul>
+<li>Size (smaller vs. bigger)</li>
+<li>Colour (blue vs. not-blue — red in this case)</li>
+</ul>
+<figure class="fig">
+  <a class="zoom" href="../../assets/img/writing/the-misuse-of-multivariate-testing/c0d0283f-5efe-4e5e-8ba9-f1e1a2187a28_656x214.png"><img src="../../assets/img/writing/the-misuse-of-multivariate-testing/c0d0283f-5efe-4e5e-8ba9-f1e1a2187a28_656x214.png" width="656" height="214" alt="Four “Get started” buttons in a grid: blue and red across the top, smaller and bigger down the side."></a>
+</figure>
+<p>At the end of this MVT, we’ll find out <strong>whether size or colour had a bigger influence on the result</strong>. As a bonus, we’ll also find out which combination of variables happened to perform the best, <em>but that wasn’t the point of the experiment</em>.</p>
+<p><strong>Compare this to a multiple variant (A/B/C/D) test</strong>. Here we’re testing lots of <strong>variants</strong> – lots of expressions of a single variable. For instance, we might test lots of completely different button sizes:</p>
+<figure class="fig">
+  <a class="zoom" href="../../assets/img/writing/the-misuse-of-multivariate-testing/a2afcc4d-6a6b-40f9-8c2a-bbf8b42aeea4_656x365.png"><img src="../../assets/img/writing/the-misuse-of-multivariate-testing/a2afcc4d-6a6b-40f9-8c2a-bbf8b42aeea4_656x365.png" width="656" height="365" loading="lazy" alt="Five blue “Get started” buttons, each bigger than the last."></a>
+</figure>
+<p>At the end of the experiment we’re going to find out <strong>which button size performed best</strong>. In a good multiple variant test, we’ll have tested across the <em>whole range</em> of possible sizes, so we’ll have found one that’s close to optimum.</p>
+<p>So we’ve used an MVT to identify that button size is a variable worth testing more, then we’ve tested multiple variants across a range of possible button sizes. Chances are pretty good that we’ve found a near-optimal size and colour for the button.</p>
+<p>So two types of experiment work hand-in-hand:</p>
+<ol>
+<li>MVTs: which experimental variables are valuable to test along?</li>
+<li>Multiple variant tests: what’s the best possible expression of a variable?</li>
+</ol>
+<p>So far, so good.</p>
+<h2 id="it-gets-more-complicated-in-the-real-world">It gets more complicated in the real world</h2>
+<p>Let’s move to real world testing, where even a simple button MVT can have <em>many more</em> dimensions. Why not test along variables for colour saturation, shadow depth, shape, texture, typeface, font weight, … ?</p>
+<p>This is where we can consider testing multiple variants of “how a button could be”, instead of limiting our variables:</p>
+<figure class="fig">
+  <a class="zoom" href="../../assets/img/writing/the-misuse-of-multivariate-testing/b7c57af2-dd3a-4749-86b8-484b360d3e4b_656x197.png"><img src="../../assets/img/writing/the-misuse-of-multivariate-testing/b7c57af2-dd3a-4749-86b8-484b360d3e4b_656x197.png" width="656" height="197" loading="lazy" alt="Some ways a button could be: a blue “Get started” button, an orange all-caps “GET STARTED &gt;” button, a green outlined button and a grey bevelled button."></a>
+</figure>
+<p>And that’s before we’ve even considered what the words on the button are, or where the button is relative to other elements… Even for one button, the possibilities get overwhelming fast.</p>
+<p>And any button is just one of hundreds of elements on a web site, one of <em>thousands</em> in a customer’s broader experience with your company. It’s unlikely that any randomly selected button is the most important place to start testing.</p>
+<p>So where the heck <em>are</em> we going to start?</p>
+<p>We can step back a level and test at the level of a page.</p>
+<p><em>Note: this is where it’s easy to fall into the trap of crappy MVTs.</em></p>
+<p>If you’ve run an MVT before, chances are it was something like this: <em>“what if we change the headline, CTA, picture, and the proof? We’ll test a different option for all of those and find out which combination works best!”</em></p>
+<p>NO. With that sort of MVT, we’re making the mistake we talked about in the last few weeks. We’re <a href="http://us5.campaign-archive.com/?u=b41d3305a291838b5ef234b5b&amp;id=adcd9b169c">trying to validate our ideas</a>. The only difference is that we’re doing it in several places at the same time, hoping that something will stick. That doesn’t make it any better.</p>
+<p>What do we do instead?</p>
+<h2 id="mvts-at-the-scale-of-a-page-are-slightly-different">MVTs at the scale of a page are slightly different</h2>
+<p>While we <em>can</em> test along the variable <em>“what the headline is”</em>, the differences between the headlines are qualitative – it’s not the same as a quantitative variable like button size.</p>
+<p>If we test the headline “Get Started” against the headline, “Create Account”, we’re testing two expressions of <em>“what the headline is”</em>. But if we find out that the change didn’t make any difference, we still don’t know whether it’s because the headline isn’t an important variable or because we didn’t change the headline variable in a meaningful way.</p>
+<p>What’s more, there’s an underlying problem with using MVTs this way. They’re built on the premise that each variable is independent of the others.</p>
+<p>Button size <em>might</em> have the same effect on a customer’s behaviour regardless of other features of the button (shape, colour, shadow, font, etc.) but at the page level it’s different. Headline, image, button, and copy all have strong interplay:</p>
+<figure class="fig">
+  <a class="zoom" href="../../assets/img/writing/the-misuse-of-multivariate-testing/7d339edf-5fe0-4c37-abce-335afd7695c5_656x427.png"><img src="../../assets/img/writing/the-misuse-of-multivariate-testing/7d339edf-5fe0-4c37-abce-335afd7695c5_656x427.png" width="656" height="427" loading="lazy" alt="Four page variants in a grid: the headlines “Get started today” and “Buy one get one free”, each paired with either a photo of a trainer mid-jump or a photo of a sleeping baby."></a>
+</figure>
+<p>Headline and hero image – not independent variables</p>
+<p>Even when the interplay isn’t this obvious, we can’t assume independence. Messy humans interacting with janky websites… this is not a recipe for a nice, predictable machine.</p>
+<p>I suspect the premise of independent variables holds true for far fewer variables than we might like to think, and renders MVTs less helpful than we’d like.</p>
+<h2 id="inclusionexclusion-testing">Inclusion/exclusion testing</h2>
+<p>However, there is a powerful way to use the MVT at the level of a page with something called an inclusion/exclusion test. Here, we test <em>completely removing</em> elements of the experience. What if the headline / photo / testimonial / Twitter-feed / carousel <em>just wasn’t there at all</em>?</p>
+<p>(Note, the only thing you <em>definitely</em> have to keep on the page is one link that takes the customer to the next page.)</p>
+<p>Through this type of experiment, we can find out which elements are <a href="https://www.getdrip.com/deliveries/hpzwgtntzksc1ww1fzwe?__s=vhfvcech3nbsk4dx3bg1">doing their job</a> (<em>h/t Nick D</em>) and which are just also there. This sounds crude but can deliver powerful results. Sometimes, merely taking away some confusing noise from a page boosts conversion.</p>
+<p>But there’s a level beyond this. What if the <em>page</em> we’re testing isn’t the most important place to test?</p>
+<h2 id="mvt-principles-in-broad-beta-multiple-variant-experiments">MVT principles in broad beta multiple variant experiments</h2>
+<p>Now let’s scale up to the level of pages in a funnel. We’re going to treat <em>“what this page could be like”</em> as our qualitative variable. The eagle-eyed will note that this variable could suffer from the same problem as using <em>“what the headline is”</em> as an MVT variable: how do we know that we’re making a change that affects the variable?</p>
+<p>That’s where broad beta testing comes in.</p>
+<p>The point of a broad beta test is to explore as widely as we can across the whole expanse of a variable.</p>
+<p>So instead of testing one new page design, we’ll test 5–10 variants of the page. We’ll make them all very different from one another: some stripped bare, some packed full, some we hope will win, and some we rather dislike.</p>
+<p>This way, we reduce the chance that we’re not changing anything that matters. Now if we find out that none of the variants made any real difference to the bottom line, we <em>do</em> have a good indication that this particular page isn’t critical for our customers.</p>
+<p>This way, every single broad beta test helps us update our knowledge about what’s important to our customers. (Remember: if we go for the standard “one challenger vs. control” test to validate our ideas, we don’t get this clarity.)</p>
+<blockquote>
+<p>Ultimately, we’re looking for what works better. But using MVT principles to show us what <strong><em>really matters</em></strong>, we can get better at looking in the right places.</p>
+</blockquote>
+<p>This was a meaty one to write. I’d love to hear what you think.</p>
+<p>Cheers,</p>
+<p>Tom</p>
+    </div>
+  </article>
+
+  <section class="letter-after" aria-label="What next">
+  <nav class="read-next" aria-labelledby="read-next-h">
+    <h2 class="a-end-h" id="read-next-h">Read next</h2>
+    <ul>
+<li><a class="next-card" href="../../writing/dont-send-that-survey-here-s-what-to-do-instead/"><span class="label">Research &amp; evidence · 8 min read</span><strong>Don’t send that survey! Here’s what to do instead</strong><span class="next-hook">A survey won’t give you the rich insight you’re after. Something simpler, and scarier, will.</span></a></li>
+<li><a class="next-card" href="../../writing/how-to-bend-the-curve-of-luck/"><span class="label">Launching new things · 8 min read</span><strong>How to bend the curve of luck</strong><span class="next-hook">Plan, build, ship leaves you exposed to unknowns. Probe, sense, respond lets you benefit from them.</span></a></li>
+    </ul>
+  </nav>
+  <div class="after-panel">
+<h2 class="a-end-h">Liked this? Get the next one by email</h2>
+<p>The Reach: pieces like this one, sent to around 2,500 readers, roughly monthly. No spam, and you can leave whenever you like.</p>
+<form class="subscribe" action="https://app.kit.com/forms/6871270/subscriptions" method="post">
+  <label for="email-end">Email address</label>
+  <input id="email-end" type="email" name="email_address" autocomplete="email" required>
+  <button class="button" type="submit">Subscribe</button>
+</form>
+  </div>
+  <div class="after-panel after-panel--quiet">
+<h2 class="a-end-h">Fancy a coffee?</h2>
+<p>We love chatting with interesting people, even if it’s not going to go anywhere immediately<span>. Bring a puzzle you’re chewing on, or just come and say hello.</span></p>
+<p><a class="button button--quiet" href="https://tidycal.com/tom.kerwin/25-minute-coffee">Book a 25-minute coffee chat</a></p>
+  </div>
+</section>
+</main>
+<footer class="site-footer site-footer--ink">
+  <div class="wrap footer-grid">
+    <a href="../../" class="footer-logo"><img src="../../assets/img/logo-white.png" width="479" height="176" alt="Crown &amp; Reach"></a>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="../../work/">Work</a></li>
+        <li><a href="../../how-we-work/">How we work</a></li>
+        <li><a href="../../about/">About</a></li>
+        <li><a href="../../writing/">Writing</a></li>
+        <li><a href="../../listening/">Listening</a></li>
+        <li><a href="../../talk-to-us/">Talk to us</a></li>
+      </ul>
+    </nav>
+    <div class="footer-contact">
+      <p><a href="mailto:hello@crownandreach.com">hello@crownandreach.com</a></p>
+      <p>Tom Kerwin &amp; Corissa Nunn. Based in the UK, working remotely and in person.</p>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/toc.js" defer></script>
+<script src="../../assets/js/figures.js" defer></script>
+</body>
+</html>

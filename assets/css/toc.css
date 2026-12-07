@@ -1,0 +1,31 @@
+/* In-page contents (shared by articles and case studies).
+   Inline box on narrow screens; sticky rail in the left margin on wide ones.
+   The page's <main> gets class="with-rail". */
+.toc .label { color: var(--ink-soft); font-size: 0.6875rem; margin: 0 0 8px; }
+.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; font-family: var(--display); font-size: 0.9375rem; line-height: 1.35; }
+.toc > ol > li { counter-increment: toc; display: grid; grid-template-columns: 1.8em 1fr; margin-bottom: 6px; }
+.toc > ol > li::before { content: counter(toc, decimal-leading-zero); color: var(--ink-soft); font-size: 0.8125rem; padding-top: 1px; }
+.toc ol ol { grid-column: 2; margin-top: 4px; font-size: 0.875rem; }
+.toc ol ol li { margin-bottom: 4px; padding-left: 10px; border-left: var(--hairline); }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.toc a[aria-current] { color: var(--accent); font-weight: 800; }
+
+.toc--inline { border: var(--hairline); padding: 14px 16px; margin: -24px 0 40px; }
+@media (min-width: 40rem) { .toc--inline > ol { columns: 2; column-gap: 24px; } .toc--inline > ol > li { break-inside: avoid; } }
+.toc--rail { display: none; }
+[id] { scroll-margin-top: 24px; }
+
+@media (min-width: 78rem) {
+  .with-rail {
+    display: grid; column-gap: 32px; align-items: start;
+    grid-template-columns: 1fr minmax(0, 46rem) 1fr;
+  }
+  .with-rail > .letter, .with-rail > .letter-after { grid-column: 2; width: 100%; }
+  .toc--rail {
+    display: block; grid-column: 1; grid-row: 1 / span 2; justify-self: end;
+    width: 13rem; position: sticky; top: 24px;
+    border-top: var(--keyline); padding-top: 12px;
+  }
+  .toc--inline { display: none; }
+}

@@ -1,0 +1,83 @@
+/* Option A — The letter: the article sits in a framed panel, like the direct-mail letter */
+
+main { padding: 56px 12px 64px; --lift: 36px; }
+@media (min-width: 48rem) { main { padding-inline: var(--gutter); --lift: 56px; } }
+
+.letter {
+  max-width: 46rem;
+  margin: 0 auto;
+  border: var(--keyline);
+  background: #fff;
+  padding: 0 16px 40px;
+}
+@media (min-width: 48rem) {
+  .letter { padding: 0 64px 64px; }
+}
+
+/* The masthead breaks the top keyline. The wrapper paints paper above the line and white
+   below it, hiding the line; the drawing's white background then vanishes via multiply. */
+.masthead-wrap {
+  width: min(100%, 30rem);
+  margin: calc(-1 * var(--lift) - 1.5px) auto 0;
+  padding: 0 12px;
+  background: linear-gradient(var(--paper) calc(var(--lift) + 1.5px), #fff calc(var(--lift) + 1.5px));
+  isolation: isolate;
+}
+.letter-masthead { width: 100%; mix-blend-mode: multiply; }
+
+.letter-head {
+  text-align: center;
+  padding: 24px 0 32px;
+  margin-bottom: 40px;
+  border-bottom: var(--hairline);
+}
+.letter-head .label { color: var(--ink-soft); margin: 0 0 12px; }
+.letter-head h1 {
+  font-family: var(--display); font-weight: 800;
+  font-size: clamp(2.5rem, 9vw, 4.5rem);
+  line-height: 1; letter-spacing: -0.025em;
+  margin: 0 0 20px;
+}
+.standfirst {
+  font-style: italic; font-size: 1.2em; line-height: 1.45;
+  max-width: 32rem; margin: 0 auto;
+  color: var(--ink-soft);
+}
+
+.letter .prose { max-width: var(--measure); margin: 0 auto; }
+
+.letter-after {
+  max-width: 46rem; margin: 40px auto 0;
+  display: grid; gap: 24px;
+}
+@media (min-width: 48rem) {
+  .letter-after { grid-template-columns: 3fr 2fr; }
+}
+.after-panel { border: var(--keyline); padding: 24px; background: var(--paper-deep); }
+.after-panel--quiet { background: transparent; }
+.after-panel p { font-size: 1rem; }
+.a-end-h {
+  font-family: var(--display); font-weight: 800; font-size: 1.375rem; line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+/* Contents box sits in the reading column under the header */
+.letter .toc--inline { max-width: var(--measure); margin: -8px auto 40px; }
+
+/* End matter on built articles: read next (full width), then any offer, sign-up and coffee chat */
+.read-next, .after-panel--offer { grid-column: 1 / -1; }
+.read-next ul {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 12px;
+}
+@media (min-width: 40rem) { .read-next ul { grid-template-columns: 1fr 1fr; } }
+.next-card {
+  display: flex; flex-direction: column; gap: 6px; height: 100%;
+  padding: 18px 20px; border: var(--keyline); background: #fff;
+  color: var(--ink); text-decoration: none;
+}
+.next-card:hover strong, .next-card:focus-visible strong { text-decoration: underline; text-underline-offset: 0.15em; }
+.next-card .label { color: var(--ink-soft); font-size: 0.75rem; }
+.next-card strong { font-family: var(--display); font-weight: 800; font-size: 1.25rem; line-height: 1.15; }
+.next-hook { font-size: 1rem; line-height: 1.5; }
+.after-panel--offer { background: #fff; border-color: var(--accent); }

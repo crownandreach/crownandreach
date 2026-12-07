@@ -1,0 +1,44 @@
+/* Speaking page — builds on pages/pages.css */
+
+.crumb { font-size: 0.75rem; color: var(--ink-soft); margin: 0 0 8px !important; }
+.crumb a { color: inherit; }
+
+/* Photos and video stills go greyscale, so other people's brand colours don't clash */
+.hero-art--photo, .video-grid img { filter: grayscale(1); }
+.page-hero .hero-art--photo { width: 100%; max-width: 30rem; }
+@media (min-width: 48rem) { .page-hero .hero-art--photo { width: 26rem; } }
+
+/* Talks */
+.talk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 40px; }
+@media (min-width: 48rem) { .talk-list { grid-template-columns: 1fr 1fr; } }
+.talk-list li { border-top: var(--hairline); padding: 14px 0 28px; }
+.talk-list h3 { font-family: var(--display); font-weight: 800; font-size: 1.375rem; line-height: 1.15; margin: 0 0 8px; }
+.talk-list .sh-sub { font-size: 1rem; line-height: 1.5; color: var(--ink-soft); margin: 0 0 10px; }
+.talk-list .label { font-size: 0.6875rem; color: var(--ink-soft); margin: 0; line-height: 1.5; }
+.talk-list .row-links a { color: var(--accent); }
+.talk-todo { margin: 16px 0 0; justify-items: start; text-align: left; }
+
+/* Recordings */
+.video-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px 24px; }
+@media (min-width: 40rem) { .video-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 80rem) { .video-grid { grid-template-columns: 1fr 1fr 1fr; } }
+.video-grid a { display: flex; flex-direction: column; gap: 6px; color: var(--ink); text-decoration: none; }
+.video-grid img { border: var(--keyline); aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 6px; transition: filter 0.2s; }
+.video-grid a:hover img { filter: none; }
+.video-grid strong { font-family: var(--display); font-weight: 800; font-size: 1.125rem; line-height: 1.2; }
+.video-grid a:hover strong { text-decoration: underline; text-underline-offset: 0.15em; }
+.video-grid .label { font-size: 0.6875rem; color: var(--ink-soft); line-height: 1.5; }
+
+/* Venues as menu lines: date, event ....... format */
+.venues a { grid-template-columns: 6.5rem minmax(0, max-content) minmax(1rem, 1fr) auto; }
+.venues .label { white-space: normal; }
+.venues a:not([href]) strong { color: var(--ink); }
+.venues a:not([href]):hover strong { color: var(--ink); text-decoration: none; }
+
+.book p { margin: 0 0 16px; max-width: 38rem; }
+@media (max-width: 30rem) {
+  .venues a { grid-template-columns: 1fr; }
+  .venues a::after { display: none; }
+}
+/* Pencilled-in details awaiting a check */
+.todo { font-family: var(--display); font-weight: 400; font-size: 0.6875rem; color: var(--ink-soft); border: 1px dashed var(--ink-soft); padding: 1px 5px; white-space: nowrap; vertical-align: 0.15em; }
