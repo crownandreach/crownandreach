@@ -218,3 +218,7 @@ body .testimonial blockquote p { font-style: normal; font-size: 1.0625rem; line-
 .page-hero .call-when { font-weight: 600; max-width: 36rem; margin: 0 0 20px; }
 /* Home hero: the "for example" situations, a quiet paragraph rather than a bold one */
 .page-hero .examples { font-size: var(--t-md); line-height: var(--lh-text); max-width: 36rem; margin: 0 0 24px; }
+/* Home: logos and headline proof straight under the hero */
+.proof-strip > .wrap { display: block; padding-block: 28px 32px; }
+.proof-strip .clients--quiet { display: block; max-width: 34rem; }
+.proof-strip .status-line { border-top: 0; padding-top: 0; margin: 16px 0 0; }

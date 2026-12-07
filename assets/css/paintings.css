@@ -25,3 +25,7 @@
 /* Room for the trailing tentacles in the section below */
 .painted .page-hero + .band > .wrap { padding-top: 110px; }
 @media (min-width: 48rem) { .painted .page-hero + .band > .wrap { padding-top: 150px; } }
+/* Home's proof strip sits straight under the hero: just enough room for the tentacle on phones,
+   and on wider screens the tentacle is on the right, clear of the logos */
+.painted .page-hero + .proof-strip > .wrap { padding-top: 64px; }
+@media (min-width: 48rem) { .painted .page-hero + .proof-strip > .wrap { padding-top: 40px; } }
