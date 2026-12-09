@@ -50,6 +50,9 @@
 .picks strong { font-family: var(--display); font-weight: 800; font-size: 1.1875rem; line-height: 1.2; }
 .picks a:hover strong { text-decoration: underline; text-underline-offset: 0.15em; }
 .picks .label { font-size: 0.6875rem; color: var(--ink-soft); }
+/* Latest: the episode number stands where the pick number would */
+.picks--latest a { grid-template-columns: 3.75rem 1fr; }
+.picks--latest a::before { content: attr(data-n); font-size: 1.75rem; }
 
 /* Menu blocks (series and lists) */
 .menu { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px 48px; }

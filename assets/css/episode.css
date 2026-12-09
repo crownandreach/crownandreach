@@ -1,0 +1,44 @@
+/* Episode pages (/listening/<slug>/): the letter panel, with the player, video, notes, then the transcript */
+
+/* The running-text sizes from site.css (not loaded on this layout) */
+:root { --t-md: 1.125rem; --t-sm: 1rem; --lh-text: 1.55; }
+
+.letter--episode { padding-top: 16px; }
+@media (min-width: 48rem) { .letter--episode { padding-top: 24px; } }
+.letter-head .label a { color: inherit; }
+
+/* Audio player and listen links */
+.listen { margin: 0 0 32px; }
+.listen audio { display: block; width: 100%; }
+.listen-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 12px 0 0; font-size: var(--t-sm); line-height: var(--lh-text); }
+
+/* Series position */
+.episode-series { margin: 40px 0 0; padding-top: 16px; border-top: var(--hairline); font-size: var(--t-sm); line-height: var(--lh-text); }
+.episode-series p { margin: 4px 0; font-size: var(--t-sm); }
+
+/* Listen next: episode cards reuse the article's next-card */
+.letter-after .next-hook { color: var(--ink-soft); }
+
+/* Transcript: its own panel after the end matter */
+.transcript.letter { margin-top: 40px; padding-top: 8px; }
+.transcript-note { color: var(--ink-soft); font-size: var(--t-sm); line-height: var(--lh-text); }
+.turn { display: grid; gap: 2px 16px; margin: 0; padding: 12px 0; border-top: var(--hairline); }
+@media (min-width: 40rem) { .turn { grid-template-columns: 6.5rem 1fr; } }
+.turn .who { margin: 0; font-family: var(--display); font-size: 0.875rem; line-height: 1.4; }
+.turn .who strong { display: block; font-weight: 800; }
+.turn .ts { font: inherit; color: var(--ink-soft); }
+.turn button.ts {
+  padding: 0; border: 0; background: none; cursor: pointer; color: var(--accent);
+  text-decoration: underline; text-underline-offset: 0.15em;
+}
+.turn .said p { margin: 0 0 0.6em; font-size: var(--t-sm); line-height: var(--lh-text); }
+.turn .said p:last-child { margin-bottom: 0; }
+
+/* Follow Tentacles box (content/partials/follow-tentacles.html) */
+.follow-list { list-style: none; margin: 16px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.follow-list a {
+  display: inline-block; padding: 8px 14px; border: var(--keyline); border-radius: 4px; background: #fff;
+  font-family: var(--display); font-size: 0.9375rem; color: var(--ink); text-decoration: none;
+}
+.follow-list a:hover, .follow-list a:focus-visible { border-color: var(--accent); color: var(--accent); }
+.after-panel .follow-rss { color: var(--ink-soft); font-size: var(--t-sm); margin: 0; }
