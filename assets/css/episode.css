@@ -42,3 +42,6 @@
 }
 .follow-list a:hover, .follow-list a:focus-visible { border-color: var(--accent); color: var(--accent); }
 .after-panel .follow-rss { color: var(--ink-soft); font-size: var(--t-sm); margin: 0; }
+
+/* "Back then, this podcast was called Trigger Strategy…" under an old episode's title */
+.letter-head .show-note { max-width: 32rem; margin: 16px auto 0; color: var(--ink-soft); font-size: var(--t-sm); line-height: var(--lh-text); }
