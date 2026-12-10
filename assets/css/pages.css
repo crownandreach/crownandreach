@@ -173,3 +173,18 @@
 .menu-items .label { font-size: 0.6875rem; color: var(--ink-soft); margin-top: 2px; }
 
 .subscribe input { max-width: 26rem; }
+
+/* Listening: series cards link to their own page (/listening/series/<id>/) */
+.series-link { display: block; color: var(--ink); text-decoration: none; }
+.series-link:hover h3 { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
+.series-link .sh-sub { margin-bottom: 8px; }
+.series-more { font-family: var(--display); font-size: 0.875rem; color: var(--accent); }
+
+/* Series pages */
+.page-hero--sub h1 { font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1; letter-spacing: -0.02em; }
+.crumb { font-size: 0.75rem; color: var(--ink-soft); margin: 0 0 12px; }
+.crumb a { color: var(--accent); }
+.series-intro { max-width: 40rem; }
+.year .row-when { font-family: var(--display); font-size: 0.8125rem; color: var(--ink-soft); padding-top: 4px; white-space: nowrap; }
+.row-series a { color: inherit; }
+.series-back { margin: 0; font-family: var(--display); }
