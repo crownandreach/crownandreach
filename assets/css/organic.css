@@ -47,9 +47,11 @@
 
 /* Quotes: no bar, a hanging painted-orange quote mark instead */
 .organic .quote { border-left: 0; padding-left: 0; position: relative; }
+body.organic .quote--big.testimonial { border-left: 0; padding-left: 0; } /* beats site.css's keyline, which clashed with the mark */
 .organic .quote--big blockquote { position: relative; }
+body.organic .quote--big blockquote p { font-style: italic; color: color-mix(in srgb, var(--ink) 75%, var(--brand-orange)); } /* a warm brown, about 11:1 on paper */
 .organic .quote--big blockquote::before {
-  content: "“"; position: absolute; left: -0.55em; top: -0.32em;
+  content: "“"; position: absolute; left: -0.55em; top: -0.12em;
   font-family: var(--reading); font-size: 4.5rem; line-height: 1; color: var(--brand-orange); opacity: 0.55;
 }
 @media (max-width: 48rem) { .organic .quote--big blockquote::before { position: static; display: block; height: 0.5em; } }

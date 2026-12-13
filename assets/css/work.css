@@ -1,0 +1,53 @@
+/* Work page (Dec 2026): intro, story cards, three prose stories, a quiet quote strip. */
+
+/* Headings: bigger than the shared band defaults, so they read as headings on a phone */
+.work-page .band-side h2 { font-size: 2rem; line-height: 1.1; }
+.work-page .band-side .kicker { font-size: 1rem; margin: 0 0 8px !important; }
+.work-intro .lede { margin: 0 0 14px; max-width: 38rem; }
+.work-intro .lede:last-child { margin-bottom: 0; }
+
+/* Cards: for scanning. Framed, deep paper, whole card is the tap target. */
+.story-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+@media (min-width: 64rem) { .story-cards { grid-template-columns: repeat(3, 1fr); } }
+.story-cards li { display: flex; }
+.story-card {
+  display: flex; flex-direction: column; gap: 10px; width: 100%;
+  padding: 20px 20px 18px; border: 1.5px solid var(--ink); border-radius: 6px;
+  background: var(--paper-deep); color: var(--ink); text-decoration: none;
+}
+.story-card:hover { border-width: 2.5px; padding: 19px 19px 17px; }
+.story-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.story-card .sc-client { font-family: var(--reading); font-style: italic; font-size: 1rem; color: var(--accent); }
+.story-card h3 { font-family: var(--display); font-weight: 800; font-size: 1.375rem; line-height: 1.2; margin: 0; }
+.story-card .sc-line { font-size: var(--t-sm); line-height: var(--lh-text); }
+.story-card .sc-outcome { font-size: var(--t-sm); line-height: var(--lh-text); font-weight: 600; padding-left: 12px; border-left: 2px solid var(--brand-orange); }
+.story-card .sc-link {
+  margin-top: auto; padding-top: 6px; min-height: 44px; display: flex; align-items: flex-end;
+  font-family: var(--display); font-size: 1rem; color: var(--accent);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em;
+}
+
+/* Stories: for reading */
+.story { scroll-margin-top: 12px; }
+.story-text { max-width: 38rem; }
+.work-page .story-text p { font-size: var(--t-md); line-height: var(--lh-text); margin: 0 0 18px; }
+.story-text p:last-child { margin-bottom: 0; }
+.testimonial--pull { margin: 36px 0 0; max-width: 36rem; }
+body .testimonial--pull blockquote p { font-size: 1.3125rem; line-height: 1.45; }
+@media (min-width: 48rem) { body .testimonial--pull blockquote p { font-size: 1.5rem; } }
+.work-page .story-meta {
+  max-width: 38rem; margin: 32px 0 0; padding-top: 12px; border-top: var(--hairline);
+  font-family: var(--display); font-size: 0.9375rem; color: var(--ink-soft);
+}
+.story .more-link { margin-top: 8px !important; font-size: 1rem; }
+
+/* More in brief: one column of short items */
+.brief-items { grid-template-columns: 1fr !important; max-width: 40rem; }
+.brief-items li > a, .brief-items li > div { display: block; padding: 16px 0 18px; color: var(--ink); text-decoration: none; }
+.brief-items strong { display: block; font-family: var(--display); font-weight: 800; font-size: 1.25rem; line-height: 1.2; margin-bottom: 6px; }
+.brief-items .sh-sub { font-size: var(--t-sm); line-height: var(--lh-text); color: var(--ink); }
+
+/* What people said: a short, quiet strip */
+.quotes--quiet { grid-template-columns: 1fr; gap: 28px; }
+@media (min-width: 64rem) { .quotes--quiet { grid-template-columns: repeat(3, 1fr); } }
+.work-page .quotes--quiet .quote p { font-size: var(--t-sm); line-height: var(--lh-text); }
